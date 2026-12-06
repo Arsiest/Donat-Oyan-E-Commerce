@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 36" width="90" height="36">
+  <rect width="90" height="36" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <g transform="translate(10, 6)">
+    <!-- BNI 46 Emblem -->
+    <path d="M0 16h6V8L0 12z" fill="#F15A24"/>
+    <path d="M7 2h5v19H7z" fill="#F15A24"/>
+    <!-- BNI Text -->
+    <text x="18" y="18" font-family="'Arial Black', 'Montserrat', sans-serif" font-weight="900" font-size="18" fill="#005E6A" letter-spacing="1">BNI</text>
+  </g>
+</svg>

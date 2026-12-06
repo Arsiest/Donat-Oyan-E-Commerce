@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 36" width="90" height="36">
+  <rect width="90" height="36" rx="6" fill="#00529C"/>
+  <g transform="translate(10, 5)">
+    <!-- BRI Symbol / Typography -->
+    <text x="35" y="20" font-family="'Arial Black', 'Montserrat', sans-serif" font-weight="900" font-size="19" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">BRI</text>
+  </g>
+</svg>

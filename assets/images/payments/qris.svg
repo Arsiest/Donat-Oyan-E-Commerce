@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" width="120" height="40">
+  <rect width="120" height="40" rx="6" fill="#FFFFFF"/>
+  <g transform="translate(6, 6)">
+    <!-- QR Corner Matrix Symbol -->
+    <path fill="#231F20" d="M0 0h11v11H0zM2 2v7h7V2zm2 2h3v3H4zM15 0h11v11H15zM17 2v7h7V2zm2 2h3v3h-3zM0 15h11v11H0zM2 17v7h7V17zm2 2h3v3H4z"/>
+    <path fill="#ED1C24" d="M15 15h4v4h-4zm7 0h4v4h-4zm-7 7h4v4h-4zm7 7h4v-3h-4zm-7 0h4v-3h-4zm7-4h4v-3h-4z"/>
+    <!-- QRIS Text in Official Branding Geometry -->
+    <text x="34" y="21" font-family="'Arial Black', 'Montserrat', 'Helvetica', sans-serif" font-weight="900" font-size="20" fill="#231F20" letter-spacing="1">QRIS</text>
+    <!-- Red Top Accent Flag -->
+    <polygon points="98,3 106,3 101,11 93,11" fill="#ED1C24"/>
+  </g>
+</svg>

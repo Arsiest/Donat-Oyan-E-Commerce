@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 36" width="90" height="36">
+  <rect width="90" height="36" rx="6" fill="#005BAC"/>
+  <!-- BCA Text in Official Serif-free Bold Sans -->
+  <text x="45" y="24" font-family="'Arial Black', 'Montserrat', 'Helvetica', sans-serif" font-weight="900" font-size="19" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">BCA</text>
+</svg>

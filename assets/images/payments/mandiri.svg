@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 105 36" width="105" height="36">
+  <rect width="105" height="36" rx="6" fill="#002D62"/>
+  <g transform="translate(10, 4)">
+    <!-- Mandiri Text -->
+    <text x="0" y="21" font-family="'Segoe UI', 'Inter', 'Helvetica', sans-serif" font-weight="900" font-size="16" fill="#FFFFFF" letter-spacing="-0.3">mandiri</text>
+    <!-- Yellow Ribbon Wave -->
+    <path d="M68 4c4-4 12-4 17 0s-4 7-9 7c-4 0-6-3-8-7z" fill="#FDB913"/>
+    <path d="M72 8c3-3 8-3 12 0s-3 5-7 5c-3 0-4-2-5-5z" fill="#F39200"/>
+  </g>
+</svg>

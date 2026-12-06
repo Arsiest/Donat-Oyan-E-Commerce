@@ -1,0 +1,669 @@
+/* ==========================================================================
+   DONAT OYAN - GEMINI AI COLLAPSIBLE SIDEBAR
+   Smooth animated collapse/expand with tooltips, state persistence, & mobile drawer
+   ========================================================================== */
+
+/* 1. Base Sidebar Layout & Smooth Transitions */
+.sidebar {
+    width: 260px !important;
+    min-width: 260px !important;
+    max-width: 260px !important;
+    background-color: var(--sidebar-bg, #3B1E16) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    min-height: 100vh !important;
+    height: 100vh !important;
+    position: sticky !important;
+    top: 0 !important;
+    padding: 22px 16px 20px 16px !important;
+    z-index: 1000 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+    transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+                min-width 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+                max-width 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+                padding 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    will-change: width, min-width, transform;
+}
+
+/* Custom minimal scrollbar for sidebar */
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+}
+
+/* 2. Top Header Row: Toggle Button + Brand */
+.sidebar-header-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 4px 18px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 18px;
+    transition: all 0.28s ease;
+}
+
+/* Gemini-style Toggle Button (Hamburger) */
+.btn-sidebar-toggle {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #D6CBC1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    position: relative;
+}
+.btn-sidebar-toggle:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    transform: scale(1.05);
+}
+.btn-sidebar-toggle:active {
+    transform: scale(0.95);
+}
+
+/* Brand Link */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex: 1;
+    overflow: hidden;
+    padding: 0 !important;
+    border: none !important;
+    margin: 0 !important;
+    transition: opacity 0.2s ease;
+}
+
+.brand-logo-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #5D3528 0%, #452219 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    flex-shrink: 0;
+}
+
+.brand-text-box {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: opacity 0.2s ease;
+}
+
+.brand-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.12em;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.3px;
+}
+
+.brand-tagline {
+    font-size: 0.62em;
+    font-weight: 700;
+    color: #BFA598;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 1px;
+}
+
+/* 3. Navigation Links */
+.sidebar-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    flex: 1 !important;
+}
+
+.sidebar-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 11px 14px !important;
+    color: var(--sidebar-text, #C9B8B0) !important;
+    text-decoration: none !important;
+    font-size: 0.88em !important;
+    font-weight: 600 !important;
+    border-radius: 12px !important;
+    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative;
+    white-space: nowrap;
+}
+
+.sidebar-link:hover {
+    background: var(--sidebar-hover, rgba(255, 255, 255, 0.08)) !important;
+    color: #FFFFFF !important;
+}
+
+.sidebar-link.active,
+.sidebar-link.active-main {
+    background-color: var(--sidebar-active, #5D3528) !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18) !important;
+}
+
+.sidebar-icon {
+    flex-shrink: 0;
+    transition: transform 0.2s;
+}
+
+/* 4. Footer & Profile Box */
+.sidebar-footer {
+    margin-top: 20px !important;
+    padding-top: 14px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.sidebar-profile-box {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 12px !important;
+    padding: 9px 12px !important;
+    transition: all 0.22s ease !important;
+    position: relative;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+.sidebar-profile-box:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+.profile-avatar-circle {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, #7D265B 0%, #D95328 100%) !important;
+    color: #FFFFFF !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 0.88rem !important;
+    font-weight: 800 !important;
+    flex-shrink: 0 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
+}
+.profile-info-col {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+}
+.profile-name,
+.profile-user-name {
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    line-height: 1.25 !important;
+}
+.profile-role,
+.profile-user-role {
+    font-size: 0.7rem !important;
+    color: #BFA598 !important;
+    font-weight: 600 !important;
+    margin-top: 2px !important;
+    line-height: 1.2 !important;
+}
+a.btn-sidebar-logout,
+.btn-sidebar-logout {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    border-radius: 8px !important;
+    color: #C9B8B0 !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    transition: all 0.2s ease !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+}
+a.btn-sidebar-logout:hover,
+.btn-sidebar-logout:hover {
+    color: #FF6B6B !important;
+    background: rgba(239, 68, 68, 0.15) !important;
+    border-color: rgba(239, 68, 68, 0.3) !important;
+    transform: scale(1.05) !important;
+}
+a.btn-sidebar-logout svg,
+.btn-sidebar-logout svg {
+    stroke: currentColor !important;
+    width: 17px !important;
+    height: 17px !important;
+}
+
+/* 5. Top Bar Toggle Button (In Header) */
+.btn-topbar-toggle {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E5E0D8;
+    color: #554540;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    margin-right: 4px;
+}
+.btn-topbar-toggle:hover {
+    background: #FAF7F2;
+    border-color: #D6CBC1;
+    color: #231815;
+    transform: scale(1.05);
+}
+.btn-topbar-toggle:active {
+    transform: scale(0.95);
+}
+
+/* 6. COLLAPSED STATE (GEMINI AI STYLE) */
+body.sidebar-collapsed .sidebar,
+html.sidebar-preload-collapsed body .sidebar {
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+    padding: 22px 10px 18px 10px !important;
+}
+
+body.sidebar-collapsed .sidebar-header-row,
+html.sidebar-preload-collapsed body .sidebar-header-row {
+    justify-content: center !important;
+    padding: 0 0 16px 0 !important;
+}
+
+body.sidebar-collapsed .sidebar-brand,
+html.sidebar-preload-collapsed body .sidebar-brand,
+body.sidebar-collapsed .brand-text-box,
+html.sidebar-preload-collapsed body .brand-text-box {
+    display: none !important;
+}
+
+body.sidebar-collapsed .btn-sidebar-toggle,
+html.sidebar-preload-collapsed body .btn-sidebar-toggle {
+    margin: 0 auto !important;
+}
+
+body.sidebar-collapsed .sidebar-link,
+html.sidebar-preload-collapsed body .sidebar-link {
+    justify-content: center !important;
+    padding: 12px 0 !important;
+    gap: 0 !important;
+}
+
+body.sidebar-collapsed .sidebar-link span,
+html.sidebar-preload-collapsed body .sidebar-link span {
+    display: none !important;
+}
+
+body.sidebar-collapsed .sidebar-profile-box,
+html.sidebar-preload-collapsed body .sidebar-profile-box {
+    justify-content: center !important;
+    padding: 8px 0 !important;
+    background: transparent !important;
+}
+
+body.sidebar-collapsed .profile-info-col,
+html.sidebar-preload-collapsed body .profile-info-col,
+body.sidebar-collapsed .btn-sidebar-logout,
+html.sidebar-preload-collapsed body .btn-sidebar-logout {
+    display: none !important;
+}
+
+/* Tooltips in Collapsed Mode (Gemini Floating Tooltip) */
+body.sidebar-collapsed .sidebar-link::after,
+body.sidebar-collapsed .btn-sidebar-toggle::after,
+body.sidebar-collapsed .sidebar-profile-box::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: calc(100% + 14px);
+    top: 50%;
+    transform: translateY(-50%) translateX(-6px);
+    background: #231815;
+    color: #FFFFFF;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8em;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    z-index: 2000;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+body.sidebar-collapsed .btn-sidebar-toggle::after {
+    content: "Buka Sidebar (Ctrl+B)";
+}
+
+body.sidebar-collapsed .sidebar-link:hover::after,
+body.sidebar-collapsed .btn-sidebar-toggle:hover::after,
+body.sidebar-collapsed .sidebar-profile-box:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+}
+
+/* Tooltip Little Arrow */
+body.sidebar-collapsed .sidebar-link::before {
+    content: "";
+    position: absolute;
+    left: calc(100% + 8px);
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 5px 6px 5px 0;
+    border-style: solid;
+    border-color: transparent #231815 transparent transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease;
+    z-index: 2001;
+}
+body.sidebar-collapsed .sidebar-link:hover::before {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Main Container Transition */
+.main-wrapper,
+.main-content {
+    flex: 1;
+    min-width: 0;
+    transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 7. RESPONSIVE / MOBILE DRAWER (GEMINI OFF-CANVAS) */
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(35, 24, 21, 0.55);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 1040;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        height: 100vh !important;
+        width: 260px !important;
+        min-width: 260px !important;
+        max-width: 260px !important;
+        transform: translateX(-100%) !important;
+        z-index: 1050 !important;
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25) !important;
+    }
+
+    body.sidebar-mobile-open .sidebar {
+        transform: translateX(0) !important;
+    }
+
+    .sidebar-backdrop {
+        display: block;
+        pointer-events: none;
+    }
+
+    body.sidebar-mobile-open .sidebar-backdrop {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    body.sidebar-collapsed .sidebar {
+        width: 260px !important;
+        min-width: 260px !important;
+        max-width: 260px !important;
+        padding: 22px 16px 20px 16px !important;
+    }
+
+    body.sidebar-collapsed .sidebar-brand {
+        display: flex !important;
+    }
+    body.sidebar-collapsed .brand-text-box {
+        display: flex !important;
+    }
+    body.sidebar-collapsed .sidebar-link {
+        justify-content: flex-start !important;
+        padding: 11px 14px !important;
+        gap: 14px !important;
+    }
+    body.sidebar-collapsed .sidebar-link span {
+        display: inline !important;
+    }
+    body.sidebar-collapsed .sidebar-profile-box {
+        justify-content: space-between !important;
+        padding: 9px 12px !important;
+        background: rgba(255, 255, 255, 0.05) !important;
+    }
+    body.sidebar-collapsed .profile-info-col,
+    body.sidebar-collapsed .btn-sidebar-logout {
+        display: block !important;
+    }
+}
+
+/* ==========================================================================
+   DONAT OYAN - SECTION HEADERS & ACCORDION SUB-MENUS
+   ========================================================================== */
+
+/* 1. Category Section Headers */
+.sidebar-section-header {
+    padding: 14px 10px 4px 10px !important;
+    font-size: 0.65em !important;
+    font-weight: 800 !important;
+    color: #9E8579 !important;
+    letter-spacing: 1.2px !important;
+    text-transform: uppercase !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-top: 4px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+}
+
+.sidebar-section-header:first-of-type {
+    margin-top: 0 !important;
+    padding-top: 2px !important;
+}
+
+.sidebar-section-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* 2. Sub-Menu & Accordion Groups */
+.sidebar-group {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+}
+
+button.sidebar-group-toggle,
+.sidebar-group-toggle {
+    width: 100% !important;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    text-align: left !important;
+    font-family: inherit !important;
+    cursor: pointer !important;
+    color: #C9B8B0 !important;
+    padding: 11px 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    border-radius: 12px !important;
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative !important;
+    white-space: nowrap !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+}
+
+button.sidebar-group-toggle:hover,
+.sidebar-group-toggle:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #FFFFFF !important;
+}
+
+.sidebar-group-toggle .chevron-icon {
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+    transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    color: #BFA598 !important;
+}
+
+.sidebar-group.open > .sidebar-group-toggle .chevron-icon {
+    transform: rotate(180deg) !important;
+}
+
+.sidebar-group.open > button.sidebar-group-toggle,
+.sidebar-group.open > .sidebar-group-toggle,
+.sidebar-group.active-parent > button.sidebar-group-toggle,
+.sidebar-group.active-parent > .sidebar-group-toggle {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    font-weight: 700 !important;
+}
+
+.sidebar-submenu {
+    display: none !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    padding: 4px 0 6px 32px !important;
+    position: relative !important;
+    list-style: none !important;
+}
+
+.sidebar-group.open > .sidebar-submenu {
+    display: flex !important;
+}
+
+a.sidebar-sublink,
+.sidebar-sublink {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 8px 12px !important;
+    color: var(--sidebar-text, #C9B8B0) !important;
+    text-decoration: none !important;
+    font-size: 0.83rem !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease !important;
+    white-space: nowrap !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+a.sidebar-sublink:hover,
+.sidebar-sublink:hover {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    text-decoration: none !important;
+    transform: translateX(2px) !important;
+}
+
+a.sidebar-sublink.active,
+.sidebar-sublink.active {
+    background: var(--sidebar-active, #5D3528) !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+}
+
+.sidebar-sublink .sub-dot {
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 50% !important;
+    background: #8C7065 !important;
+    flex-shrink: 0 !important;
+    display: inline-block !important;
+    transition: all 0.2s !important;
+}
+
+a.sidebar-sublink.active .sub-dot,
+a.sidebar-sublink:hover .sub-dot,
+.sidebar-sublink.active .sub-dot,
+.sidebar-sublink:hover .sub-dot {
+    background: #E69A3B !important;
+    transform: scale(1.3) !important;
+}
+
+/* 3. Collapsed State for Section Headers & Submenus */
+body.sidebar-collapsed .sidebar-section-header span,
+html.sidebar-preload-collapsed body .sidebar-section-header span {
+    display: none !important;
+}
+
+body.sidebar-collapsed .sidebar-section-header,
+html.sidebar-preload-collapsed body .sidebar-section-header {
+    padding: 6px 0 !important;
+    justify-content: center !important;
+}
+
+body.sidebar-collapsed .sidebar-section-header::after,
+html.sidebar-preload-collapsed body .sidebar-section-header::after {
+    width: 28px !important;
+    flex: none !important;
+}
+
+body.sidebar-collapsed .chevron-icon,
+html.sidebar-preload-collapsed body .chevron-icon {
+    display: none !important;
+}
+
+body.sidebar-collapsed .sidebar-submenu,
+html.sidebar-preload-collapsed body .sidebar-submenu {
+    display: none !important;
+}
